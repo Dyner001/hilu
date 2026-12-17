@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Token Lab — kiểm tra màu sắc, typography, spacing và theme của VoiceLab."
+    />
+    <title>VoiceLab · Design Tokens</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+    />
+
+    <script>
+      try {
+        if (localStorage.getItem("voicelab:theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {}
+    </script>
+
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/preview.css" />
+    <script type="module" src="/src/scripts/main.js"></script>
+  </head>
+
+  <body>
+    <header class="tl-header">
+      <div class="container tl-header-inner">
+        <a class="tl-brand" href="/">
+          <span class="tl-logo" aria-hidden="true">VL</span>
+          VoiceLab
+          <span class="tl-tag">token lab</span>
+        </a>
+        <button class="tl-theme" id="theme-toggle" type="button" aria-pressed="false">
+          <span data-theme-label>Chuyển sang giao diện tối</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tl-main container" id="main">
+      <section class="tl-hero">
+        <p class="tl-eyebrow">Nền tảng thiết kế · Giai đoạn 1</p>
+        <h1>Design tokens đầu tiên</h1>
+        <p class="tl-hero-lede">
+          Trang này chỉ để kiểm tra token, không phải Landing. Mọi màu, font, khoảng cách bên
+          dưới đều đọc từ <code>src/styles/tokens.css</code>. Bấm nút góc phải để đổi theme và
+          xem các token semantic tự cập nhật.
+        </p>
+        <div class="tl-actions">
+          <button class="btn btn--primary" type="button">Nút hành động chính</button>
+          <button class="btn btn--ghost" type="button">Nút phụ</button>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-semantic">
+        <div class="tl-section-head">
+          <h2 id="sec-semantic">Màu semantic (đổi theo theme)</h2>
+          <p>
+            Component chỉ dùng nhóm token này. Đổi theme sáng/tối, các ô màu bên dưới đổi theo
+            mà không cần sửa một dòng CSS nào.
+          </p>
+        </div>
+        <div class="tl-grid">
+          <article class="swatch">
+            <div class="swatch__chip is-surface-page"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--surface-page</span>
+              <span class="swatch__use">Nền trang</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-surface-card"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--surface-card</span>
+              <span class="swatch__use">Thẻ, panel</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-surface-raised"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--surface-raised</span>
+              <span class="swatch__use">Nền nổi bên trong thẻ</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-surface-inverse"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--surface-inverse</span>
+              <span class="swatch__use">Khối tương phản</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-accent"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--accent</span>
+              <span class="swatch__use">Nhấn chính, link</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-accent-soft"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--accent-soft</span>
+              <span class="swatch__use">Nền nhấn nhẹ</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-text-strong"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--text-strong</span>
+              <span class="swatch__use">Tiêu đề</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-text-body"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--text-body</span>
+              <span class="swatch__use">Văn bản chính</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-text-muted"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--text-muted</span>
+              <span class="swatch__use">Chú thích, phụ</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-border-strong"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--border-strong</span>
+              <span class="swatch__use">Viền nhấn</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-success"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--success</span>
+              <span class="swatch__use">Thành công</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-warning"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--warning</span>
+              <span class="swatch__use">Cảnh báo</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-danger"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--danger</span>
+              <span class="swatch__use">Lỗi, xóa</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-info"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--info</span>
+              <span class="swatch__use">Thông tin</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-brand">
+        <div class="tl-section-head">
+          <h2 id="sec-brand">Màu thương hiệu (primitive)</h2>
+          <p>
+            Bảng màu gốc, không đổi theo theme. Chỉ token semantic được phép tham chiếu tới
+            primitive; component không dùng trực tiếp <code>--p-*</code>.
+          </p>
+        </div>
+        <div class="tl-grid">
+          <article class="swatch">
+            <div class="swatch__chip is-brand-cyan"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--p-cyan-400</span>
+              <span class="swatch__use">#72e8e7</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-brand-sky"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--p-sky-400</span>
+              <span class="swatch__use">#4bc4ea</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-brand-lilac"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--p-lilac-400</span>
+              <span class="swatch__use">#91a7ff</span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch__chip is-brand-navy"></div>
+            <div class="swatch__meta">
+              <span class="swatch__name">--p-navy-900</span>
+              <span class="swatch__use">#0b1930</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-type">
+        <div class="tl-section-head">
+          <h2 id="sec-type">Typography</h2>
+          <p>
+            Bốn vai trò font: display (tiêu đề landing), ui (tiêu đề app, nút), body (văn bản),
+            mono (mã, số liệu).
+          </p>
+        </div>
+        <div class="type-stack">
+          <div class="demo-card">
+            <code>--font-display · Cormorant Garamond</code>
+            <p class="type-display">Giọng kể chuyện của riêng bạn</p>
+          </div>
+          <div class="demo-card">
+            <code>--font-ui · Sora</code>
+            <p class="type-ui">Chuyển văn bản thành giọng nói</p>
+          </div>
+          <div class="demo-card">
+            <code>--font-body · Inter</code>
+            <p class="type-body">
+              Nhập văn bản, chọn giọng đọc và nhận file âm thanh tiếng Việt tự nhiên cho video,
+              podcast và bài giảng.
+            </p>
+          </div>
+          <div class="demo-card">
+            <code>--font-mono · IBM Plex Mono</code>
+            <p class="type-mono">const voice = "vieneu-mai"; // 3.000 credit</p>
+          </div>
+        </div>
+        <div class="type-scale" aria-label="Thang cỡ chữ">
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-xs)">VoiceLab — text-xs</span>
+            <code>--text-xs · 0.75rem</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-sm)">VoiceLab — text-sm</span>
+            <code>--text-sm · 0.875rem</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-base)">VoiceLab — text-base</span>
+            <code>--text-base · 1rem</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-xl)">VoiceLab — text-xl</span>
+            <code>--text-xl · 1.25rem</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-2xl); color: var(--text-strong)">VoiceLab — text-2xl</span>
+            <code>--text-2xl · clamp()</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-3xl); color: var(--text-strong)">VoiceLab — text-3xl</span>
+            <code>--text-3xl · clamp()</code>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: var(--text-4xl); color: var(--text-strong); font-family: var(--font-display)">VoiceLab — text-4xl</span>
+            <code>--text-4xl · clamp()</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-space">
+        <div class="tl-section-head">
+          <h2 id="sec-space">Spacing (thang 4px)</h2>
+          <p>Chỉ dùng các bậc có trong thang; không đặt lề/padding bằng px rời rạc.</p>
+        </div>
+        <div class="space-demo">
+          <div class="space-row"><code>--space-1</code><div class="space-bar" style="width: var(--space-1)"></div></div>
+          <div class="space-row"><code>--space-2</code><div class="space-bar" style="width: var(--space-2)"></div></div>
+          <div class="space-row"><code>--space-3</code><div class="space-bar" style="width: var(--space-3)"></div></div>
+          <div class="space-row"><code>--space-4</code><div class="space-bar" style="width: var(--space-4)"></div></div>
+          <div class="space-row"><code>--space-6</code><div class="space-bar" style="width: var(--space-6)"></div></div>
+          <div class="space-row"><code>--space-8</code><div class="space-bar" style="width: var(--space-8)"></div></div>
+          <div class="space-row"><code>--space-12</code><div class="space-bar" style="width: var(--space-12)"></div></div>
+          <div class="space-row"><code>--space-16</code><div class="space-bar" style="width: var(--space-16)"></div></div>
+          <div class="space-row"><code>--space-24</code><div class="space-bar" style="width: var(--space-24)"></div></div>
+          <div class="space-row"><code>--space-32</code><div class="space-bar" style="width: var(--space-32)"></div></div>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-radius">
+        <div class="tl-section-head">
+          <h2 id="sec-radius">Bo góc (radius)</h2>
+          <p>Thẻ dùng md/lg, khối lớn dùng xl, nút và chip dùng pill.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="tile tile--xs">radius-xs<small>--radius-xs · 6px</small></div>
+          <div class="tile tile--sm">radius-sm<small>--radius-sm · 10px</small></div>
+          <div class="tile tile--md">radius-md<small>--radius-md · 14px</small></div>
+          <div class="tile tile--lg">radius-lg<small>--radius-lg · 20px</small></div>
+          <div class="tile tile--xl">radius-xl<small>--radius-xl · 28px</small></div>
+          <div class="tile tile--pill">radius-pill<small>--radius-pill · 999px</small></div>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-shadow">
+        <div class="tl-section-head">
+          <h2 id="sec-shadow">Đổ bóng (shadow)</h2>
+          <p>Bóng đổi theo theme: theme tối dùng bóng đen đậm hơn để tách lớp.</p>
+        </div>
+        <div class="shadow-demo">
+          <div class="demo-grid">
+            <div class="shadow-sample shadow--xs">shadow-xs<small>--shadow-xs</small></div>
+            <div class="shadow-sample shadow--sm">shadow-sm<small>--shadow-sm</small></div>
+            <div class="shadow-sample shadow--md">shadow-md<small>--shadow-md</small></div>
+            <div class="shadow-sample shadow--lg">shadow-lg<small>--shadow-lg</small></div>
+            <div class="shadow-sample shadow--glow">shadow-glow<small>--shadow-glow</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-gradient">
+        <div class="tl-section-head">
+          <h2 id="sec-gradient">Gradient</h2>
+          <p>Gradient thương hiệu dùng cho nút chính, logo, thanh nhấn.</p>
+        </div>
+        <div class="demo-grid">
+          <div class="gradient-tile gradient--brand">gradient-brand<small>--gradient-brand</small></div>
+          <div class="gradient-tile gradient--action">gradient-action<small>--gradient-action</small></div>
+          <div class="gradient-tile gradient--hero">gradient-hero<small>--gradient-hero · theo theme</small></div>
+        </div>
+      </section>
+
+      <section class="tl-section" aria-labelledby="sec-motion">
+        <div class="tl-section-head">
+          <h2 id="sec-motion">Motion</h2>
+          <p>
+            Đưa chuột vào hoặc focus khung bên dưới để xem chuyển động dùng
+            <code>--dur-slow</code> và <code>--ease-out</code>.
+          </p>
+        </div>
+        <div class="motion-track" tabindex="0" aria-label="Ví dụ chuyển động">
+          <div class="motion-dot"></div>
+        </div>
+      </section>
+
+      <footer class="tl-footer">
+        <p>
+          VoiceLab · Giai đoạn 1 — Design tokens. Chỉnh giá trị trong
+          <code>src/styles/tokens.css</code>, trang này cập nhật ngay khi tải lại.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

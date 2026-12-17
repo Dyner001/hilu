@@ -1,0 +1,11 @@
+{
+  "name": "voicelab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VoiceLab — bản frontend HTML/CSS/JS thuần lấy cảm hứng từ dhigh.net (DreamHigh Voice).",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
